@@ -1,6 +1,6 @@
 import sys
-
 import time
+
 from jelka_validator.datawriter import DataWriter
 
 print("Version:", sys.version, file=sys.stderr)

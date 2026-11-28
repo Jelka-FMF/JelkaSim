@@ -1,16 +1,15 @@
-from .simulator import Simulation
-from .info_parser import get_positions_and_filename
-from .read_non_blocking import NonBlockingBytesReader
-
-from subprocess import Popen, PIPE
-import sys
-import os
-import time
-import datetime
-
 import argparse
+import datetime
+import os
+import sys
+import time
+from subprocess import PIPE, Popen
 
 from jelka_validator import DataReader
+
+from .info_parser import get_positions_and_filename
+from .read_non_blocking import NonBlockingBytesReader
+from .simulator import Simulation
 
 parser = argparse.ArgumentParser(description="Run Jelka FMF simulation.")
 
@@ -73,8 +72,8 @@ def main(header_wait: float = 0.5):
 
     print(f"[SIMULATION] Running {cmd} at {datetime.datetime.now()}.", file=sys.stderr, flush=True)
 
-    with Popen(cmd, env=environment, stdout=PIPE) as p:
-        breader = NonBlockingBytesReader(p.stdout.read1)  # type: ignore
+    with Popen(cmd, env=environment, stdout=PIPE) as process:
+        breader = NonBlockingBytesReader(process.stdout.read1)  # type: ignore
         dr = DataReader(breader.start())  # type: ignore
         dr.update()
 
@@ -96,9 +95,9 @@ def main(header_wait: float = 0.5):
         sim.init()
 
         while sim.running:
-            c = next(dr)
+            curr = next(dr)
             dr.user_print()
-            sim.set_colors(dict(zip(range(len(c)), c)))
+            sim.set_colors(dict(zip(range(len(curr)), curr)))
             sim.frame()
 
         breader.close()

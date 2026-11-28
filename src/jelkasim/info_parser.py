@@ -26,7 +26,7 @@ def get_positions_and_filename(filenames: "list[str]") -> "tuple[dict[int, tuple
 
             positions = {}
 
-            for line in file.readlines():
+            for line in file:
                 line = line.strip()
                 if line == "":
                     continue

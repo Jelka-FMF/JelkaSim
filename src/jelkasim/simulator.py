@@ -80,7 +80,7 @@ class Simulation:
 
     def frame(self):
         pygame = self.pygame
-        self.w, self.h = pygame.display.get_surface().get_size()
+        self.w, self.h = pygame.display.get_surface().get_size()  # type: ignore
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False

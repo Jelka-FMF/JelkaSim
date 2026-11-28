@@ -24,7 +24,8 @@ class NonBlockingBytesReader:
             sleep(0.005)
 
     def __call__(self):
-        with threading.Lock():
+        lock = threading.Lock()
+        with lock:
             r = self.result
             self.result = b""
         return r
