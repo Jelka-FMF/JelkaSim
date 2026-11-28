@@ -30,6 +30,13 @@ jelkasim = "jelkasim.main:main"
 Homepage = "https://github.com/Jelka-FMF/JelkaSim"
 Issues = "https://github.com/Jelka-FMF/JelkaSim/issues"
 
+[tool.ruff]
+line-length = 128
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "UP", "B", "G", "RUF"]
+ignore = ["B008", "E203", "E501", "E741", "F401"]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

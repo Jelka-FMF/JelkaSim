@@ -97,7 +97,7 @@ def main(header_wait: float = 0.5):
         while sim.running:
             curr = next(dr)
             dr.user_print()
-            sim.set_colors(dict(zip(range(len(curr)), curr)))
+            sim.set_colors(dict(zip(range(len(curr)), curr, strict=True)))
             sim.frame()
 
         breader.close()
