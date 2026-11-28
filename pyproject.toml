@@ -1,14 +1,10 @@
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
 [project]
 name = "jelkasim"
 description = "Simulation for running Jelka FMF patterns"
 version = "1.2.0"
 readme = "README.md"
 
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 
 authors = [
     { name = "Jošt Smrtnik", email = "jost.smrtnik@gmail.com" },
@@ -16,7 +12,7 @@ authors = [
 ]
 
 dependencies = [
-    "pygame",
+    "pygame-ce",
     "jelka-validator",
 ]
 
@@ -33,3 +29,7 @@ jelkasim = "jelkasim.main:main"
 [project.urls]
 Homepage = "https://github.com/Jelka-FMF/JelkaSim"
 Issues = "https://github.com/Jelka-FMF/JelkaSim/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

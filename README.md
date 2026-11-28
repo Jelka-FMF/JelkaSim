@@ -20,12 +20,11 @@ usage: jelkasim.exe [-h] [--positions POSITIONS] run [run ...]
 Run Jelka FMF simulation.
 
 positional arguments:
-  run                   How to run your program.
+  run                      how to run the program
 
 options:
-  -h, --help            show this help message and exit
-  --positions POSITIONS
-                        File with LED positions. Leave empty for automatic detection or random.
+  -h, --help               show this help message and exit
+  --positions POSITIONS    specify the file with LED positions, leave empty for automatic detection or random
 ```
 
 Examples:
@@ -43,7 +42,7 @@ For OCaml inside Docker, something like this should be used (probably):
 jelkasim docker exec container-name "ocaml moj_vzorec.ml"
 ```
 
-You should also figure out the container name using:
+In that case, you should figure out the container name using:
 
 ```sh
 docker ps
